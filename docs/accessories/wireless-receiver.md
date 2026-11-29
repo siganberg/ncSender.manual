@@ -82,6 +82,13 @@ changes is the **Pull-up** setting for that input:
 | **Plain switch** wired **V+** to **Signal** | Mechanical toolsetters, touch plates | Off |
 | **Plain switch** wired **Signal** to **GND** | Mechanical toolsetters, touch plates | **On** |
 
+Settings for sensors we have tested:
+
+| Sensor | Pull-up | Invert |
+|---|---|---|
+| **Sienci toolsetter (TLS)** | **On** | Off |
+| **Panasonic PM-U25** optical sensor (black wire as Signal) | **On** | Off |
+
 If you are not sure which type you have, check the sensor's datasheet for
 **NPN** or **PNP**. To set it, see
 [Pull-up for NPN sensors](#pull-up-for-npn-sensors).
@@ -113,6 +120,10 @@ One controller input then serves both the wireless probe and the toolsetter.
 | **V+** | **V+** |
 | **GND** | **GND** |
 | **Signal** | **Signal** |
+
+The Sienci toolsetter is an NPN sensor. After wiring, turn on **Pull-up** for
+that input and leave **Invert** off: see
+[Pull-up for NPN sensors](#pull-up-for-npn-sensors).
 
 ### Invert a wired input
 
