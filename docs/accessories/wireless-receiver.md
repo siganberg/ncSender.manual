@@ -91,6 +91,20 @@ One controller input then serves both the wireless probe and the toolsetter.
 | **GND** | **GND** |
 | **Signal** | **Signal** |
 
+### Invert a wired input
+
+If a wired probe or toolsetter reads **triggered** while nothing touches it,
+invert that input on the receiver, not on the controller (the controller's
+invert would flip the wireless probe too):
+
+1. Connect the receiver to ncSender by USB.
+2. Open **Accessories** and select **Wireless Receiver**.
+3. In the **Wired inputs** card, turn on **Invert** for **Input 1** (J2) or
+   **Input 2** (J3).
+
+The change takes effect at once and is kept on the receiver, so it still
+applies with ncSender closed. The blue light follows the inverted signal.
+
 ![Tightening the terminal block](../assets/images/accessories/wireless-receiver-terminal.webp)
 
 The receiver is powered from the controller. USB is only needed for ncSender.
@@ -172,6 +186,14 @@ with a flat battery, the receiver reports a **contact**. A probe move then
 stops instead of driving the bit into the plate. When the probe goes to
 sleep, it tells the receiver first, so a sleeping probe does not trigger the
 fail-safe.
+
+## Ignore a wireless probe
+
+A probe that loses its link while touched, or a probe that is switched off
+and left in the fail-safe, keeps **J1** triggered, and no other probe can be
+used. To free the output, open **Accessories**, select the probe (**3D Wireless Probe**
+or **Wireless Probe**) and turn off **Use this probe** in the **Probe input**
+card. The receiver then ignores that probe until you turn it back on.
 
 ## Firmware updates
 
