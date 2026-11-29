@@ -62,6 +62,29 @@ ones.
   unconnected input reads as not triggered.
 - A blue light next to the inputs lights while each input is triggered.
 
+### Example: Sienci SLB-EXT
+
+On an SLB-EXT with a wired toolsetter, the receiver takes the toolsetter's
+place on the **TLS** port, and the toolsetter moves to **J2** (or **J3**).
+One controller input then serves both the wireless probe and the toolsetter.
+
+<figure class="wio-fig wio-fig--wide" markdown>
+![Wiring diagram on the SLB-EXT board: the receiver's J1 goes to the TLS port (5–24 V to V+, Signal to TLS, GND to GD) and the wired toolsetter goes to J2 (V+, GND, Signal)](../assets/images/accessories/wireless-receiver-slb-ext-wiring.webp)
+<figcaption>Wireless Receiver on the SLB-EXT's TLS port, with the wired toolsetter on J2.</figcaption>
+</figure>
+
+| Receiver J1 | SLB-EXT TLS port |
+|---|---|
+| **5–24 V** | **V+** |
+| **Signal** | **TLS** |
+| **GND** | **GD** |
+
+| Toolsetter | Receiver J2 (or J3) |
+|---|---|
+| **V+** | **V+** |
+| **GND** | **GND** |
+| **Signal** | **Signal** |
+
 ![Tightening the terminal block](../assets/images/accessories/wireless-receiver-terminal.webp)
 
 The receiver is powered from the controller. USB is only needed for ncSender.
