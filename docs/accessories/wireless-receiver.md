@@ -65,8 +65,31 @@ ones.
 
 - **V+** is the same 5 V that powers the receiver, to power the wired probe.
 - **Signal** accepts 3.3–5 V. A high signal counts as triggered; an
-  unconnected input reads as not triggered.
+  unconnected input reads as not triggered. For a sensor that pulls the signal
+  to ground instead, see [Which sensors work](#which-sensors-work).
 - A blue light next to the inputs lights while each input is triggered.
+
+### Which sensors work
+
+Any sensor or switch that runs on **5 V** works on **J2** and **J3**. What
+changes is the **Pull-up** setting for that input:
+
+| Sensor output | Examples | Pull-up |
+|---|---|---|
+| **NPN** (open collector, pulls the signal to ground) | Most optical sensors and many proximity sensors | **On** |
+| **PNP** (pushes the signal up to V+) | Sensors with a part number ending in **-P** or **-BY** | Off |
+| **Push-pull** (drives the signal high and low) | Toolsetters and touch probes with built-in electronics | Off |
+| **Plain switch** wired **V+** to **Signal** | Mechanical toolsetters, touch plates | Off |
+| **Plain switch** wired **Signal** to **GND** | Mechanical toolsetters, touch plates | **On** |
+
+If you are not sure which type you have, check the sensor's datasheet for
+**NPN** or **PNP**. To set it, see
+[Pull-up for NPN sensors](#pull-up-for-npn-sensors).
+
+!!! warning "The sensor must run on 5 V"
+    **V+** on J2 and J3 is 5 V. Many proximity sensors need 6 V or more and
+    will not switch reliably on 5 V. Check the sensor's supply voltage before
+    you buy or wire it.
 
 ### Example: Sienci SLB-EXT
 
@@ -104,6 +127,26 @@ invert would flip the wireless probe too):
 
 The change takes effect at once and is kept on the receiver, so it still
 applies with ncSender closed. The blue light follows the inverted signal.
+
+### Pull-up for NPN sensors
+
+An **NPN** sensor only pulls its signal to ground, so the receiver cannot see
+it trigger until you turn on **Pull-up** for that input. The same goes for a
+plain switch wired between **Signal** and **GND**.
+
+1. Connect the receiver to ncSender by USB.
+2. Open **Accessories** and select **Wireless Receiver**.
+3. In the **Wired inputs** card, turn on **Pull-up** for **Input 1** (J2) or
+   **Input 2** (J3).
+4. Trigger the sensor and watch the **State** column. If it reads
+   **Triggered** while nothing is in the sensor, turn on **Invert** for that
+   input too.
+
+Like Invert, the setting is kept on the receiver. Leave **Pull-up** off for an
+input with nothing connected: with it on, an empty input reads as triggered.
+
+If you don't see a **Pull-up** column, update the receiver's firmware from
+**Accessories**.
 
 ![Tightening the terminal block](../assets/images/accessories/wireless-receiver-terminal.webp)
 
