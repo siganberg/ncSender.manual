@@ -11,13 +11,19 @@ Wireless I/O pair to it the same way.
 
 ![Wireless Receiver wired and powered](../assets/images/accessories/wireless-receiver-test.webp)
 
+!!! danger "5 V only"
+    Power the receiver from a **5 V** probe or toolsetter port **only**.
+    **Never connect it to 12 V or 24 V.** More than 5 V permanently damages
+    the receiver. If you are not sure what your controller's port supplies,
+    measure it before you connect.
+
 ## What you need
 
 - A **small flat screwdriver** for the terminal block.
 - A **pick or other pointy tool** to press the pairing button. With ncSender,
   you can start pairing from **Accessories** instead.
 - A free **probe** or **toolsetter** input on your controller, with a
-  **5–24 V** supply next to it.
+  **5 V** supply next to it. **5 V only: not 12 V, not 24 V.**
 - For ncSender: a **USB cable** to the computer running ncSender.
 
 ## Connectors
@@ -26,7 +32,7 @@ Wireless I/O pair to it the same way.
 
 | Connector | Pins (left to right, as pictured) | Use |
 |---|---|---|
-| **J1** (top) | Signal · GND · 5–24 V | To the controller's probe or toolsetter input |
+| **J1** (top) | Signal · GND · **5 V only** | To the controller's probe or toolsetter input |
 | **J2** (bottom left) | V+ · GND · Signal | Input 1: another wired probe or a wired toolsetter (optional) |
 | **J3** (bottom right) | V+ · GND · Signal | Input 2: another wired probe or a wired toolsetter (optional) |
 | **USB-C** | | To the computer running ncSender (optional) |
@@ -38,7 +44,7 @@ Wire **J1** to your controller with three wires:
 
 | J1 pin | Goes to |
 |---|---|
-| **5–24 V** | The controller's supply for the probe port |
+| **5 V only** | The controller's 5 V supply for the probe port. **Never 12 V or 24 V** |
 | **GND** | The controller's ground |
 | **Signal** | The controller's probe or toolsetter input |
 
@@ -57,8 +63,8 @@ the wireless probe are joined by **OR**: a trigger on any of them triggers
 **J1**. So one controller input serves the wireless probe and up to two wired
 ones.
 
-- **V+** is the same 5–24 V that powers the receiver, to power the wired probe.
-- **Signal** accepts 3.3–24 V. A high signal counts as triggered; an
+- **V+** is the same 5 V that powers the receiver, to power the wired probe.
+- **Signal** accepts 3.3–5 V. A high signal counts as triggered; an
   unconnected input reads as not triggered.
 - A blue light next to the inputs lights while each input is triggered.
 
@@ -69,13 +75,13 @@ place on the **TLS** port, and the toolsetter moves to **J2** (or **J3**).
 One controller input then serves both the wireless probe and the toolsetter.
 
 <figure class="wio-fig wio-fig--wide" markdown>
-![Wiring diagram on the SLB-EXT board: the receiver's J1 goes to the TLS port (5–24 V to V+, Signal to TLS, GND to GD) and the wired toolsetter goes to J2 (V+, GND, Signal)](../assets/images/accessories/wireless-receiver-slb-ext-wiring.webp)
+![Wiring diagram on the SLB-EXT board: the receiver's J1 goes to the TLS port (5 V to V+, Signal to TLS, GND to GD) and the wired toolsetter goes to J2 (V+, GND, Signal)](../assets/images/accessories/wireless-receiver-slb-ext-wiring.webp)
 <figcaption>Wireless Receiver on the SLB-EXT's TLS port, with the wired toolsetter on J2.</figcaption>
 </figure>
 
 | Receiver J1 | SLB-EXT TLS port |
 |---|---|
-| **5–24 V** | **V+** |
+| **5 V only** | **V+** |
 | **Signal** | **TLS** |
 | **GND** | **GD** |
 
