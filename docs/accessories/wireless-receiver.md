@@ -125,6 +125,10 @@ The Sienci toolsetter is an NPN sensor. After wiring, turn on **Pull-up** for
 that input and leave **Invert** off: see
 [Pull-up for NPN sensors](#pull-up-for-npn-sensors).
 
+![Wired inputs card in Accessories with Pull-up on and Invert off for Input 2](../assets/images/accessories/wireless-receiver-wired-inputs.webp){ .center width="430" }
+
+*A Sienci toolsetter on Input 2 (J3): Pull-up on, Invert off.*
+
 ### Invert a wired input
 
 If a wired probe or toolsetter reads **triggered** while nothing touches it,
