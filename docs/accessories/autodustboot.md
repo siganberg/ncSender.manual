@@ -126,6 +126,11 @@ Wire it the same way, and toggle the pin with whatever your controller uses
 
 ![AutoDustBoot in Accessories](../assets/images/accessories/accessories-autodustboot.webp)
 
+!!! tip "Button hard to reach?"
+    Connect it to the computer with a USB cable and click **Pair** on its page
+    in Accessories instead. See
+    [Pairing over a USB cable &rarr;](wireless-usb.md#pairing-over-a-usb-cable).
+
 Wireless use **needs the plugin**. The wireless controller isn't on an aux
 pin, so typing `M8` does nothing.
 

@@ -84,6 +84,36 @@ To stop early, click the counting button again.
     Start pairing on the accessory as soon as you click **Pair Device**. If
     the countdown runs out, click it again.
 
+## Pairing over a USB cable
+
+You can also pair an accessory without touching its pairing button. This helps
+when the button is hard to reach, or the accessory is already mounted.
+
+It works for the AutoDustBoot, RGB LED, ncWirelessIO, AutoZeroAir and the other
+wireless probes. The Pendant pairs from its own screen only.
+
+1. Connect the accessory to the computer running ncSender with a USB cable.
+   Keep the Wireless USB or Wireless Receiver connected too.
+2. Open **Accessories** and select the accessory.
+3. In the **Device** card, click **Pair**. ncSender opens the 60-second pairing
+   window and puts the accessory into pairing mode for you. The button counts
+   down.
+4. **Check it.** The card reads *Paired to this Wireless USB.* You can unplug
+   the cable now.
+
+If the accessory is already paired, the button reads **Re-pair**. Use it to
+move the accessory to a different Wireless USB or Wireless Receiver.
+
+!!! warning "Re-pair forgets the old pairing first"
+    The accessory stops working wirelessly until it has joined again. ncSender
+    asks you to confirm before it starts.
+
+!!! note "No Wireless USB or Wireless Receiver connected to ncSender?"
+    **Pair** still puts the accessory into pairing mode, and ncSender tells you
+    it found no radio to open. Open the pairing window on the radio yourself,
+    for example with the Wireless Receiver's
+    [pairing button &rarr;](wireless-receiver.md#pairing).
+
 ## Unpairing a device
 
 1. Open **Accessories** and select the device.

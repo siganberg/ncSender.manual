@@ -213,6 +213,11 @@ The receiver must be powered to pair.
 same 60-second window. See
 [Pairing a new device &rarr;](wireless-usb.md#pairing-a-new-device).
 
+**Over a USB cable:** with the probe connected to the computer by USB, click
+**Pair** on the probe's page in Accessories. ncSender opens the window and puts
+the probe into pairing mode, so you press nothing. See
+[Pairing over a USB cable &rarr;](wireless-usb.md#pairing-over-a-usb-cable).
+
 ## Replacing the Wireless USB
 
 If you already use the ncSender Wireless USB:

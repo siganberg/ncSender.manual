@@ -426,6 +426,9 @@ The status light on the board shows the same thing the LED strip does.
    yellow while it looks for the Wireless USB.
     - If **BOOT** is hard to reach, switch the power off and on **three times
       quickly** instead.
+    - Or connect the board to the computer with a USB cable and click **Pair**
+      on its page in Accessories. See
+      [Pairing over a USB cable &rarr;](wireless-usb.md#pairing-over-a-usb-cable).
 5. Select **ncWirelessIO** in Accessories. It shows **Connected**.
 6. If it shows **!**, click **Activate**. See
    [Wireless USB &rarr;](wireless-usb.md#activating).

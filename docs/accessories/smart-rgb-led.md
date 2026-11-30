@@ -33,6 +33,11 @@ G-code to add.
 
 ![RGB LED in Accessories](../assets/images/accessories/accessories-rgbled.webp)
 
+!!! tip "Didn't pair when you powered it on?"
+    Connect it to the computer with a USB cable and click **Pair** on its page
+    in Accessories. See
+    [Pairing over a USB cable &rarr;](wireless-usb.md#pairing-over-a-usb-cable).
+
 ## The plugin
 
 Install it from **Settings → Plugins → Install Plugin**, and choose

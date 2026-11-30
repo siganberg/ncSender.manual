@@ -57,6 +57,11 @@ The transmitter pairs to the [Wireless Receiver &rarr;](wireless-receiver.md).
    **60 seconds**.
 4. The transmitter's light turns **green**. They're paired.
 
+!!! tip "Without the magnet taps"
+    With ncSender, you can skip step 1. Connect the transmitter to the
+    computer with a USB cable and click **Pair** on its page in Accessories.
+    See [Pairing over a USB cable &rarr;](wireless-usb.md#pairing-over-a-usb-cable).
+
 ## Test it
 
 Touch the magnet to the plate. The receiver lights red and beeps, and your
