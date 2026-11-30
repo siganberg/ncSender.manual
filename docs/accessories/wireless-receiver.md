@@ -163,6 +163,13 @@ input with nothing connected: with it on, an empty input reads as triggered.
 If you don't see a **Pull-up** column, update the receiver's firmware from
 **Accessories**.
 
+!!! tip "Unreliable triggers on a long cable"
+    If an NPN sensor triggers by itself or misses triggers, usually on a long
+    or noisy cable, add your own pull-up resistor instead: clamp a **4.7 k to
+    10 k** resistor between **V+** and **Signal** in the same screw terminal
+    as the sensor wires, and turn **Pull-up** off for that input. The resistor
+    gives a stronger signal than the built-in pull-up.
+
 ![Tightening the terminal block](../assets/images/accessories/wireless-receiver-terminal.webp)
 
 The receiver is powered from the controller. USB is only needed for ncSender.
@@ -228,11 +235,10 @@ card of a device paired to it still reads *Paired to this Wireless USB.*
 |---|---|
 | Solid red | Probe contact |
 | Fast red blink | Fail-safe: the probe in use went quiet (see below) |
-| Green | An accessory is connected |
-| Blue | Paired, but nothing is connected right now |
-| White blink | Pairing window open, or nothing paired yet |
+| Green | Ready. It stays green while idle, including when the probe is asleep or not connected yet |
+| White, breathing | Pairing window open, or nothing paired yet |
 | Slow red blink | Not activated |
-| Blue blink | Firmware update in progress |
+| Blue, breathing | Firmware update in progress |
 
 On every contact the receiver **beeps**, and gives a lower beep on release.
 The beep only sounds while it is connected to ncSender over USB.
