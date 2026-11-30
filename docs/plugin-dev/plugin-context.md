@@ -217,6 +217,85 @@ that leave the library are refused.
 | `files.remove(path)` | Deletes one file. Returns `true` when it was removed |
 | `files.changed()` | Tells open file managers to refresh. Call it after downloads or removals |
 
+## Your own outputs
+
+A plugin can add outputs to ncSender: a Wi-Fi relay, a smart plug, anything
+your script can switch. They are listed with the controller's outputs in
+**Settings > Auxiliary Outputs**, so the user gets a switch on the main screen
+and on the pendant. No controller pin is used, so there is no need to borrow
+`M64`/`M65`.
+
+`pluginContext.outputs` is missing on older ncSender versions. Guard for it:
+
+```js
+if (pluginContext.outputs) { /* register here */ }
+```
+
+| Member | Meaning |
+|---|---|
+| `outputs.register({ id, name, onSet })` | Adds an output. `id`: letters, digits, `-` and `_`, up to 40. `name`: what the user sees. `onSet(on, settings)`: switch the device. Returns `false` when the options are unusable |
+| `outputs.setState(id, on)` | Tells ncSender what the output is now |
+| `outputs.remove(id)` | Takes the output away |
+| `outputs.command(id, on?)` | The G-code line that switches it, for macros and programs |
+
+Register at the top level of the script, so the outputs come back every time
+the plugin loads. They disappear when the plugin is disabled or removed.
+
+### How the state is decided
+
+- After `onSet` returns, ncSender takes the output to be in the state it asked
+  for.
+- Return `false` from `onSet` (or throw) when the device was not switched, or
+  when you only know later. The switch on screen goes back, and you call
+  `setState` once the device answered.
+- Call `setState` whenever the device changes by itself, for example from its
+  own button. A timer that polls the device is a good place.
+
+### Example: a Shelly relay
+
+Needs `"network"` in the manifest's `permissions`.
+
+```js
+var HOST = 'http://192.168.1.50';
+
+function buildInitialConfig(raw) { return raw; }
+
+if (pluginContext.outputs) {
+  pluginContext.outputs.register({
+    id: 'dust',
+    name: 'Dust collector',
+    onSet: function (on) {
+      pluginContext.http.request({ url: HOST + '/rpc/Switch.Set?id=0&on=' + on, timeoutMs: 3000 }, function (r) {
+        if (r.ok) pluginContext.outputs.setState('dust', on);
+        else pluginContext.log('Shelly did not answer', r.status, r.error);
+      });
+      return false;   // the callback above reports the state
+    }
+  });
+
+  // Follow the relay when someone presses its button.
+  pluginContext.setInterval(function () {
+    pluginContext.http.request({ url: HOST + '/rpc/Switch.GetStatus?id=0', timeoutMs: 3000 }, function (r) {
+      if (r.ok) pluginContext.outputs.setState('dust', JSON.parse(r.body).output === true);
+    });
+  }, 5000);
+}
+```
+
+### In macros and programs
+
+An output is switched by a comment line, which the controller ignores:
+
+```
+(PLUGIN:com.example.shelly:out dust 1)
+(PLUGIN:com.example.shelly:out dust 0)
+```
+
+`com.example.shelly` is your plugin's id and `dust` the output's id. The line
+keeps its place in a program: it is acted on when ncSender sends it, after the
+lines before it. For a switch that must wait for the machine to finish its
+moves first, put `G4 P0` on the line before.
+
 ## Wireless accessories
 
 For plugins that drive ncSender wireless accessories through the Wireless USB
