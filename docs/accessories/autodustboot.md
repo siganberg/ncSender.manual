@@ -77,10 +77,57 @@ These are the plugin's default sequences, so there is nothing to change.
 
 - **AutoDustBoot V1** runs on 24 V only. Take its power from **PWR2 +24v**
   instead of the 48 V supply.
-- **Sharing FLOOD with a RapidChange ATC** is fine: the boot and the ATC
-  magazine cover both follow `M8` / `M9`.
+- **FLOOD already drives a RapidChange ATC cover?** On a shared FLOOD the
+  boot and the cover can move the wrong way round (the boot lowers as the
+  cover opens). Put the boot on **Switch 1** instead, see
+  [Using Switch 1 instead of FLOOD](#using-switch-1-instead-of-flood).
 - Keep the boot's **GND** on **FLOOD −**. Signal and power need a common
   ground, or the boot ignores the signal.
+
+### Using Switch 1 instead of FLOOD
+
+Use this when FLOOD is taken, for example by the RapidChange ATC cover. It
+is mostly for the **V1**, which is wired only. A V2 usually runs wirelessly
+and needs no signal wire, but it can be wired this way too. The
+SLB-EXT's **SWT1** terminal is a switch: whatever goes into its **+** comes
+out of its **−** while the switch is on. Feed it 5 V and it becomes a signal
+for the boot. You can then tell the board to turn it on with `M8` and off
+with `M9`, and flip it if the boot moves the wrong way.
+
+<figure class="wio-fig wio-fig--wide" markdown>
+![Wiring diagram on the SLB-EXT top connector row: LIMITS VCC (5 V) jumped to SWT1 +, SWT1 − to the AutoDustBoot's Signal, LIMITS GND to its GND, and the boot's V+ to a 24 V supply for a V1 or a 24–48 V supply for a V2. FLOOD stays on the RapidChange ATC](../assets/images/accessories/autodustboot-slb-ext-switch1-wiring.webp)
+<figcaption>AutoDustBoot on Switch 1, with FLOOD left for the RapidChange ATC.</figcaption>
+</figure>
+
+| AutoDustBoot | SLB-EXT |
+|---|---|
+| — | Jumper from **LIMITS VCC** (5 V) to **SWT1 +** |
+| **Signal** (yellow wire) | **SWT1 −** |
+| **GND** | **LIMITS GND** |
+| **V+** | **V1: a 24 V supply only.** V2: 24–48 V, such as the 48 V supply that powers the SLB-EXT |
+
+!!! danger "V1 is rated for 24 V only"
+    Never connect an AutoDustBoot V1 to the 48 V supply. Power it from a
+    24 V supply.
+
+Then set the firmware, in **Settings → Firmware** or by typing in the
+console:
+
+1. **`$750=2`** makes Switch 1 follow **Flood** (`M8` on, `M9` off). On
+   older SLB firmware the same setting is **`$456=2`**.
+2. Test it: type `M8`, then `M9`. With the ATC on FLOOD, the boot should
+   **retract as the cover opens** and **lower as it closes**.
+3. If the boot moves the wrong way, set **`$372=1`**. That inverts Switch 1
+   only, so FLOOD and the ATC are not affected.
+4. Power-cycle the board after changing either setting.
+
+!!! warning "Check the 5 V first"
+    The boot's Signal takes **3.3–5 V only**. LIMITS VCC is 5 V on a stock
+    board, but some boards are modified to 24 V for inductive switches. Measure
+    it before you connect the boot. Any other 5 V pin on the board works too.
+
+Switch 2 works the same way: wire to **SWT2**, use **`$751=2`**, and invert
+with **`$372=2`** (`$372=3` inverts both switches).
 
 ### Operating it
 
