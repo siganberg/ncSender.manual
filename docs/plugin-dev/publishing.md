@@ -59,33 +59,35 @@ folder survives; settings and `pluginContext.storage` do.
 
 The **Browse** tab of Plugin Manager shows the plugins in the public registry:
 [siganberg/ncSender.plugins-registry](https://github.com/siganberg/ncSender.plugins-registry).
-To add yours, open a pull request that adds an entry to `plugins.json`:
+### Submit your plugin
 
-```json
-{
-  "id": "com.example.myplugin",
-  "name": "My Plugin",
-  "description": "What it does, in a sentence or two.",
-  "author": "You",
-  "category": "utility",
-  "version": "1.2.0",
-  "repository": "https://github.com/you/ncsender-plugin-myplugin",
-  "iconUrl": "https://raw.githubusercontent.com/you/ncsender-plugin-myplugin/main/icon.png",
-  "platforms": { "v2": "2.0.225", "pro-v2": "2.0.316" }
-}
-```
+You need a public GitHub repository with a release that has the plugin's `.zip` attached. Then:
 
-| Key | Meaning |
+1. Open the [plugins-registry](https://github.com/siganberg/ncSender.plugins-registry) on GitHub and
+   go to **Issues**.
+2. Click **New issue**, then choose **Submit a plugin**.
+   ([Direct link](https://github.com/siganberg/ncSender.plugins-registry/issues/new?template=submit-plugin.yml))
+3. Paste the link to your plugin's repository and click **Create**.
+
+The name, description, icon and version come from your `manifest.json`. `repository` in it must be your
+own repository.
+
+A bot reads the plugin and answers on the issue:
+
+| Answer | What happens next |
 |---|---|
-| `id` | Must match the manifest |
-| `name` | Ending it with `(Beta)` marks the entry as beta |
-| `category` | `utility`, `gcode-generator` or `tool-changer` |
-| `version` | The newest released version |
-| `repository` | Where **Install** gets the latest release from |
-| `platforms` | `pro-v2` is required for the entry to be listed. Each value is the oldest app version that can install it; add `v2` for Community |
+| Approved | It appears in Plugin Manager within the hour |
+| Not added yet | Fix what it says in a new release, then comment `/check` on the issue |
+| Needs a person | The maintainer looks at it. Your first plugin always gets this |
 
-Update `version` in the registry when you release, so the browser shows the
-right number.
+[What the bot looks for](https://github.com/siganberg/ncSender.plugins-registry/blob/main/CONTRIBUTING.md#what-the-bot-looks-for)
+
+### Release an update
+
+Publish a new release on GitHub. You don't submit it: the bot finds it within the hour and reviews it.
+Until it is approved, users keep the version they have.
+
+Make a new release for every change. A `.zip` replaced on an existing release isn't installed.
 
 ## Version support
 

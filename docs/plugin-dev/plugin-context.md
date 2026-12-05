@@ -58,9 +58,18 @@ The cached value of a controller `$` setting as a number, or `null` when it is
 unknown or not numeric. Accepts `"$31"`, `"31"` or `31`. Does not talk to the
 controller.
 
-### sendCommand(command, displayCommand?)
+### sendCommand(command, displayCommand?, callback?)
 
 Sends one line to the controller. Does not wait and returns nothing.
+
+With a `callback`, the line stays off the terminal and the callback gets the
+controller's answer as `{ ok, lines }`:
+
+```js
+pluginContext.sendCommand('$N', '$N', (reply) => {
+  if (reply.ok) pluginContext.log(reply.lines.join(', '));
+});
+```
 
 !!! warning
     `sendCommand` goes straight to the controller. The line does **not** pass
