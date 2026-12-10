@@ -112,10 +112,34 @@ If the name `ncsender` doesn't work on your network, use the device's IP
 address instead, for example `\\192.168.1.50\ncSender`. Save your files into
 the `gcode-files` folder.
 
+## Linux Login and SSH
+
+You never need to log in for normal use. If you want to get into the Linux
+system underneath, the default account is the same on every image:
+
+| | |
+|---|---|
+| **Username** | `root` |
+| **Password** | `ncsender` |
+
+SSH is turned on by default. From another computer on the same network, open
+a terminal (Terminal on macOS / Linux, PowerShell on Windows) and type:
+
+```
+ssh root@ncsender.local
+```
+
+Enter `ncsender` when it asks for the password. If the name doesn't work on
+your network, use the device's IP address instead, for example
+`ssh root@192.168.1.50`.
+
+To change the password, log in and run `passwd`.
+
 !!! warning "Keep it on your shop network"
-    The share needs no password and the system has a known default login,
-    so it works out of the box. That is fine behind your home or shop
-    router. Never connect ncSenderOS directly to the internet.
+    The share needs no password and the Linux login above is the same on
+    every ncSenderOS install, so it works out of the box. That is fine
+    behind your home or shop router. Never connect ncSenderOS directly to
+    the internet.
 
 ## Troubleshooting
 
