@@ -4,6 +4,9 @@ The AutoDustBoot is a motor-driven dust boot with its own controller. It
 retracts and expands the boot for you, and can be driven in two ways, so it
 works with many CNC setups.
 
+!!! tip "Installing on an AltMill? Watch the video"
+    [AutoDustBoot for AltMill: installation video &rarr;](https://youtu.be/ukNhhn1bf7A)
+
 ## V1 vs V2
 
 **AutoDustBoot V1** is TTL-only. The controller watches a single input wire
@@ -95,7 +98,7 @@ for the boot. You can then tell the board to turn it on with `M8` and off
 with `M9`, and flip it if the boot moves the wrong way.
 
 <figure class="wio-fig wio-fig--wide" markdown>
-![Wiring diagram on the SLB-EXT top connector row: LIMITS VCC (5 V) jumped to SWT1 +, SWT1 − to the AutoDustBoot's Signal, LIMITS GND to its GND, and the boot's V+ to a 24 V supply for a V1 or a 24–48 V supply for a V2. FLOOD stays on the RapidChange ATC](../assets/images/accessories/autodustboot-slb-ext-switch1-wiring.webp)
+![Wiring diagram on the SLB-EXT top connector row: LIMITS VCC (5 V) jumped to SWT1 +, SWT1 − to the AutoDustBoot's Signal, LIMITS GND and the power supply's − to its GND, and the boot's V+ to a 24 V supply for a V1 or a 24–48 V supply for a V2. FLOOD stays on the RapidChange ATC](../assets/images/accessories/autodustboot-slb-ext-switch1-wiring.webp)
 <figcaption>AutoDustBoot on Switch 1, with FLOOD left for the RapidChange ATC.</figcaption>
 </figure>
 
@@ -103,7 +106,7 @@ with `M9`, and flip it if the boot moves the wrong way.
 |---|---|
 | — | Jumper from **LIMITS VCC** (5 V) to **SWT1 +** |
 | **Signal** (yellow wire) | **SWT1 −** |
-| **GND** | **LIMITS GND** |
+| **GND** | **LIMITS GND**, and the **−** of the supply that powers the boot |
 | **V+** | **V1: a 24 V supply only.** V2: 24–48 V, such as the 48 V supply that powers the SLB-EXT |
 
 !!! danger "V1 is rated for 24 V only"
@@ -113,7 +116,7 @@ with `M9`, and flip it if the boot moves the wrong way.
 Then set the firmware, in **Settings → Firmware** or by typing in the
 console:
 
-1. **`$750=2`** makes Switch 1 follow **Flood** (`M8` on, `M9` off). On
+1. **`$750=4`** makes Switch 1 follow **Flood** (`M8` on, `M9` off). On
    older SLB firmware the same setting is **`$456=2`**.
 2. Test it: type `M8`, then `M9`. With the ATC on FLOOD, the boot should
    **retract as the cover opens** and **lower as it closes**.
@@ -126,7 +129,7 @@ console:
     board, but some boards are modified to 24 V for inductive switches. Measure
     it before you connect the boot. Any other 5 V pin on the board works too.
 
-Switch 2 works the same way: wire to **SWT2**, use **`$751=2`**, and invert
+Switch 2 works the same way: wire to **SWT2**, use **`$751=4`**, and invert
 with **`$372=2`** (`$372=3` inverts both switches).
 
 ### Operating it
