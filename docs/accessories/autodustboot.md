@@ -4,8 +4,13 @@ The AutoDustBoot is a motor-driven dust boot with its own controller. It
 retracts and expands the boot for you, and can be driven in two ways, so it
 works with many CNC setups.
 
-!!! tip "Installing on an AltMill? Watch the video"
-    [AutoDustBoot for AltMill: installation video &rarr;](https://youtu.be/ukNhhn1bf7A)
+## Installation video: AutoDustBoot for AltMill
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/ukNhhn1bf7A" title="AutoDustBoot for AltMill: installation" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Watch on YouTube &rarr;](https://youtu.be/ukNhhn1bf7A)
 
 ## V1 vs V2
 
