@@ -232,3 +232,11 @@ img.placeholder[src$=".webp"]::after {
   height: 100%;
   border: 0;
 }
+
+/* A group inside a sidebar section (Accessories > ncWirelessIO): indent its
+   pages so they read as belonging to the group. */
+.md-nav--primary .md-nav__item--section .md-nav__item--nested > .md-nav > .md-nav__list {
+  margin-left: 0.6rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--md-default-fg-color--lightest);
+}

@@ -14,7 +14,6 @@
  */
 (function () {
   var SOON_PAGES = [
-    'accessories/ncwirelessio',
   ];
 
   function slugFromHref(href) {

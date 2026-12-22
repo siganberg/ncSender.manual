@@ -116,7 +116,7 @@ nav:
     - ncWirelessIO:
       - accessories/ncwirelessio.md
       - 'User guide: Water-cooled Pneumatic ATC': accessories/ncwirelessio-water-cooled-atc.md
-    - ncWirelessIO v1.0: accessories/ncwirelessio-v1.0.md
+      - ncWirelessIO v1.0: accessories/ncwirelessio-v1.0.md
   - Plugins:
     - Overview: plugins/overview.md
     - QuickCut: plugins/quickcut.md
