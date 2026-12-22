@@ -10,8 +10,11 @@ any sender, not only ncSender.
 
 [Get the AutoZeroAir &rarr;](https://www.franciscreation.com/p/autozeroair)
 
-!!! tip "Video"
-    [AutoZeroAir: a wireless AutoZero &rarr;](https://youtu.be/pa_RbBBPcF0)
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/pa_RbBBPcF0" title="AutoZeroAir: a wireless AutoZero" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+[Watch on YouTube &rarr;](https://youtu.be/pa_RbBBPcF0)
 
 ![The AutoZeroAir kit and tools](../assets/images/accessories/autozeroair-kit.webp)
 
