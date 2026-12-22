@@ -89,7 +89,7 @@ To stop early, click the counting button again.
 You can also pair an accessory without touching its pairing button. This helps
 when the button is hard to reach, or the accessory is already mounted.
 
-It works for the AutoDustBoot, RGB LED, ncWirelessIO, AutoZeroAir and the other
+It works for the AutoDustBoot, RGB LED, ncWirelessIO, Auto Zero Touch Wireless and the other
 wireless probes. The Pendant pairs from its own screen only.
 
 1. Connect the accessory to the computer running ncSender with a USB cable.

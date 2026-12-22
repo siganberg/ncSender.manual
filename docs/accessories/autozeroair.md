@@ -1,28 +1,35 @@
-# AutoZeroAir
+# Auto Zero Touch Wireless
 
-The AutoZeroAir makes the AutoZero touch plate wireless. A small transmitter
+Auto Zero Touch Wireless is a kit that makes the Sienci AutoZero touch plate
+you already own wireless. A small transmitter
 sits on the side of the plate and sends every touch to the
 [Wireless Receiver &rarr;](wireless-receiver.md), which passes it to your
 controller's probe input. No wire runs to the plate.
 
-Because the receiver is wired to the controller, the AutoZeroAir works with
-any sender, not only ncSender.
+Because the receiver is wired to the controller, Auto Zero Touch Wireless
+works with any sender, not only ncSender.
 
-[Get the AutoZeroAir &rarr;](https://www.franciscreation.com/p/autozeroair)
+[Get Auto Zero Touch Wireless &rarr;](https://www.franciscreation.com/p/autozeroair)
 
 <div class="video-embed">
-<iframe src="https://www.youtube-nocookie.com/embed/pa_RbBBPcF0" title="AutoZeroAir: a wireless AutoZero" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/pa_RbBBPcF0" title="Auto Zero Touch Wireless" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
 [Watch on YouTube &rarr;](https://youtu.be/pa_RbBBPcF0)
 
-![The AutoZeroAir kit and tools](../assets/images/accessories/autozeroair-kit.webp)
+![The Auto Zero Touch Wireless kit and tools](../assets/images/accessories/autozeroair-kit.webp)
 
 ## In the kit
 
-- **AutoZeroAir transmitter**, which goes on the AutoZero touch plate. It
-  has a magnet on a short wire, which clips onto the bit.
-- **Wireless Receiver**. See [Wireless Receiver &rarr;](wireless-receiver.md).
+- **Transmitter**, which goes on the AutoZero touch plate. It has a magnet on
+  a short wire, which clips onto the bit.
+
+**Needed, sold separately:**
+
+- **Wireless Receiver**. The transmitter talks to it, so the kit does not
+  work without one. See [Wireless Receiver &rarr;](wireless-receiver.md).
+- **AutoZero touch plate** from Sienci. The kit converts the plate you
+  already have.
 
 You also need a small flat screwdriver for the receiver's terminal block, and
 a pick or other pointy tool for the receiver's pairing button. With ncSender
@@ -127,11 +134,11 @@ There is no separate charging light.
 In ncSender, the battery is shown in **Accessories → Wireless Probe**, for
 example *78% · 3.98 V*, or *Charging* while on USB.
 
-![The AutoZeroAir in Accessories](../assets/images/accessories/accessories-autozeroair.webp){ .center width="520" }
+![Auto Zero Touch Wireless in Accessories](../assets/images/accessories/accessories-autozeroair.webp){ .center width="520" }
 
 ## In ncSender
 
-The AutoZeroAir is listed in **Accessories** as **Wireless Probe**. There you
+Auto Zero Touch Wireless is listed in **Accessories** as **Wireless Probe**. There you
 can see its connection and battery, update its firmware, and unpair it.
 
 - **Firmware updates:** select **Wireless Probe** and click **Update to v…**.
