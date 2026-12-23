@@ -9,7 +9,11 @@ controller's probe input. No wire runs to the plate.
 Because the receiver is wired to the controller, Auto Zero Touch Wireless
 works with any sender, not only ncSender.
 
-[Get Auto Zero Touch Wireless &rarr;](https://www.franciscreation.com/p/autozeroair)
+[Get Auto Zero Touch Wireless &rarr;](https://www.franciscreation.com/p/autozero-touch-wireless)
+
+!!! note "Not the AutoZeroAir"
+    The AutoZeroAir is a separate product: a probe block that is wireless
+    from the start. See [AutoZeroAir &rarr;](autozeroair.md).
 
 <div class="video-embed">
 <iframe src="https://www.youtube-nocookie.com/embed/pa_RbBBPcF0" title="Auto Zero Touch Wireless" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
