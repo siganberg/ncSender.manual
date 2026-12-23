@@ -1,7 +1,8 @@
 # Wireless Receiver
 
 The Wireless Receiver (Wireless RX) receives the touches from a wireless probe,
-such as the [Auto Zero Touch Wireless &rarr;](auto-zero-touch-wireless.md), and passes them to your CNC
+such as the [Auto Zero Touch Wireless &rarr;](auto-zero-touch-wireless.md) or the
+[nc3DAir &rarr;](nc3dair.md), and passes them to your CNC
 controller's probe input over a short wire. Your controller sees a normal
 probe input, so the probe works with any sender: ncSender, gSender or others.
 
@@ -202,7 +203,8 @@ The receiver must be powered to pair.
 **With the button:**
 
 1. Put the probe into pairing mode. For the Auto Zero Touch Wireless, see
-   [Pairing &rarr;](auto-zero-touch-wireless.md#pairing).
+   [Pairing &rarr;](auto-zero-touch-wireless.md#pairing). For the nc3DAir, see
+   [Pairing &rarr;](nc3dair.md#pairing).
 2. On the receiver, press and hold the pairing button with the pick for
    **3 seconds**. The pairing window stays open for **60 seconds**.
 3. The probe's light turns green when it's paired.
